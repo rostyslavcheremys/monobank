@@ -1,4 +1,7 @@
 import './App.css'
+import React from 'react';
+import { FaApple } from 'react-icons/fa';
+import { FcGoogle } from 'react-icons/fc';
 
 function App() {
 
@@ -57,9 +60,67 @@ function App() {
                         </div>
                     </div>
                 </header>
+
+                <div className="info2">
+                    <div className="gradient-container">
+                        <div className="top-up-title">
+                            Сума поповнення
+                            <img className="money-emoji" src="https://send.monobank.ua/img/money.png" alt=""/>
+                        </div>
+
+                        <div className="money-input-container">
+                            <div className="money-input-block incorrect">
+                                <div className="money-input-contenteditable" contentEditable="true" inputMode="decimal"
+                                     spellCheck="false">0
+                                </div>
+                                <div className="money-input-trailing">₴</div>
+                            </div>
+                        </div>
+
+                        <div className="money-input-subtitle">
+                            Сума повинна бути від 10&nbsp;₴ до 29&nbsp;999&nbsp;₴
+                        </div>
+
+                        <div className="choice-row">
+                            <div tabIndex="0" className="chip-button">
+                                <div className="main-label">+100&nbsp;₴</div>
+                            </div>
+
+                            <div tabIndex="0" className="chip-button">
+                                <div className="main-label">+500&nbsp;₴</div>
+                            </div>
+
+                            <div tabIndex="0" className="chip-button">
+                                <div className="main-label">+1&nbsp;000&nbsp;₴</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="payment-comment">
+                        <input id="comment" className="inputF" maxLength="160" autoComplete="off" placeholder=" "/>
+                        <label htmlFor="comment">Ім'я або коментар (необов'язково)</label>
+                    </div>
+
+                    <div className="payment-buttons">
+                        <div className="mono-pay shown" aria-label="Mono Pay">
+                            <img src="https://send.monobank.ua/img/mono_pay.svg" alt="Mono Pay" className="logo"/>
+                        </div>
+
+                        <div className="google-pay shown" aria-label="Google Pay">
+                            <FcGoogle className="FAIcons"/>
+                            <p>Pay</p>
+                        </div>
+
+                        <div className="apple-pay shown" aria-label="Apple Pay">
+                            <FaApple className="FAIcons" color="#fff"/>
+                            <p>Pay</p>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </div>
     );
 }
 
-export default App
+export default App;
