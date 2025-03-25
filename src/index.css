@@ -15,14 +15,7 @@ body {
     align-items: center;
     overflow-y: hidden;
     justify-content: center;
-
-}
-
-.canvas {
-    display: flex;
-    align-items: center;
-    overflow-y: hidden;
-    justify-content: center;
+    flex-direction: column;
 }
 
 .monobank-logo {
@@ -38,28 +31,19 @@ img {
     border: 0;
 }
 
-.canvas {
-    display: flex;
-    max-width: 990px;
-    margin: 0 auto;
-}
-
-.canvas {
-    margin-top: 64px;
-}
-
-.info {
+.card {
     display: flex;
     height: 680px;
     width: 990px;
     border-radius: 24px;
     align-content: stretch;
-    margin-top: 16px;
+    margin-top: 80px;
     margin-bottom: 16px;
     background: #f3f4f6;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-.header-container {
+.card-left {
     width: 50%;
     display: flex;
     border-radius: 24px 0 0 0;
@@ -82,6 +66,7 @@ img {
     text-align: center;
     font-size: 14px;
     color: #000000;
+    font-weight: 500;
 }
 
 .field-span .verified-owner-checkmark {
@@ -92,9 +77,10 @@ img {
     margin-top: 1px;
 }
 
-.field-name{
+.field-name {
     width: 100%;
     margin: 4px 0;
+    font-weight: bold;
     color: #1b1c21;
     text-align: center;
 }
@@ -102,6 +88,7 @@ img {
 .field-name h1 {
     display: inline-block;
     font-size: 22px;
+    font-weight: 900;
     width: 70%;
 }
 
@@ -109,6 +96,7 @@ img {
     font-size: 12px;
     color: #a8a8a8;
     text-align: center;
+    font-weight: 500;
 }
 
 .iban-value {
@@ -159,14 +147,13 @@ img {
 }
 
 .stats-data-value {
-    font-weight: 500;
     font-size: 16px;
     line-height: 24px;
     color: #000;
 }
 
 
-.info2 {
+.card-right {
     width: 50%;
     display: flex;
     align-items: center;
@@ -192,7 +179,7 @@ img {
     align-items: center;
 }
 
-.top-up-title {
+.field-title {
     text-align: center;
     font-style: normal;
     font-weight: 600;
@@ -231,10 +218,9 @@ img {
     justify-content: center;
     align-items: center;
     outline: none;
-    min-width: 80px;
 }
 
-.money-input-block.incorrect {
+.money-input-block {
     opacity: .5;
     filter: alpha(opacity = 50);
     color: #b30953;
@@ -245,7 +231,7 @@ img {
     display: flex;
     align-items: flex-end;
     font-size: 48px;
-    margin-left: 4px;
+    margin-left: 10px;
 }
 
 .money-input-subtitle {
@@ -386,6 +372,73 @@ img {
     margin: 0;
     text-align: center;
 }
+
+
+
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    z-index: 1;
+    margin-bottom: 16px;
+    width: 990px;
+}
+
+.footer-copyright {
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    opacity: .8;
+}
+
+.footer-buttons {
+    display: flex;
+}
+
+.widget-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    transition: background 0.2s ease-in-out;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    position: relative;
+    align-self: end;
+    padding: 0 16px;
+    height: 40px;
+    color: #fff;
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 24px;
+    user-select: none;
+    cursor: pointer;
+}
+
+.widget-button + .widget-button {
+    margin-left: 16px;
+}
+
+.widget-button-icon {
+    display: flex;
+    align-items: center;
+}
+
+.widget-button-icon img {
+    width: 16px;
+    height: 16px;
+}
+
+.widget-button-icon-text {
+    margin-left: 8px;
+}
+
+
+
 
 
 

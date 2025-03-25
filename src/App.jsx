@@ -1,15 +1,15 @@
+import React, {useState} from 'react';
+
 import './App.css'
-import React from 'react';
 import { FaApple } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
 
 function App() {
 
-
     return (
         <div className="container">
-            <div className="info">
-                <header className="header-container">
+            <div className="card">
+                <div className="card-left">
                     <img className="monobank-logo" src="https://send.monobank.ua/img/logo_short.svg"
                          alt="monobank"/>
 
@@ -59,11 +59,11 @@ function App() {
                             </div>
                         </div>
                     </div>
-                </header>
+                </div>
 
-                <div className="info2">
+                <div className="card-right">
                     <div className="gradient-container">
-                        <div className="top-up-title">
+                        <div className="field-title">
                             Сума поповнення
                             <img className="money-emoji" src="https://send.monobank.ua/img/money.png" alt=""/>
                         </div>
@@ -116,9 +116,30 @@ function App() {
                             <p>Pay</p>
                         </div>
                     </div>
-
                 </div>
             </div>
+
+            <footer className="footer-container">
+                <div className="footer-copyright">
+                    АТ «УНІВЕРСАЛ БАНК» Ліцензія НБУ №92 від<br/>20.01.1994, у держреєстрі банків №226
+                </div>
+
+                <div className="footer-buttons">
+                    <div className="widget-button" tabIndex="0">
+                        <div className="widget-button-icon">
+                            <img src="https://send.monobank.ua/img/cup.svg" alt=""/>
+                            <div className="widget-button-icon-text">Провести розіграш</div>
+                        </div>
+                    </div>
+
+                    <div className="widget-button" tabIndex="0">
+                        <div className="widget-button-icon">
+                            <img src="https://send.monobank.ua/img/gamepad.svg" alt=""/>
+                            <div className="widget-button-icon-text">Віджет для стрімів</div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
         </div>
     );
 }
