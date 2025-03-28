@@ -211,27 +211,18 @@ img {
     text-align: center;
     transition: opacity 0.2s;
     padding: 20px 0;
-}
-
-.money-input-contenteditable {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     outline: none;
 }
 
-.money-input-block {
-    opacity: .5;
-    filter: alpha(opacity = 50);
-    color: #b30953;
-}
-
 .money-input-trailing {
-    white-space: pre-wrap;
     display: flex;
-    align-items: flex-end;
+    justify-content: center;
+    font-weight: 700;
     font-size: 48px;
-    margin-left: 10px;
+    text-align: center;
+    transition: opacity 0.2s;
+    white-space: pre-wrap;
+    align-items: center;
 }
 
 .money-input-subtitle {
@@ -241,6 +232,8 @@ img {
     line-height: 1;
     text-align: center;
     color: #808080;
+    min-height: 12px;
+    transition: min-height 0.2s ease;
 }
 
 .choice-row {
@@ -437,6 +430,39 @@ img {
     margin-left: 8px;
 }
 
+
+
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-5px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+.color-black {
+    opacity: 1;
+    color: black;
+}
+
+.color-default {
+    opacity: 0.5;
+    color: #b30953;;
+}
 
 
 

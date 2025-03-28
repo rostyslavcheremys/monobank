@@ -1,10 +1,67 @@
 import React, {useState} from 'react';
 
 import './App.css'
-import { FaApple } from 'react-icons/fa';
-import { FcGoogle } from 'react-icons/fc';
+import {FaApple} from 'react-icons/fa';
+import {FcGoogle} from 'react-icons/fc';
 
 function App() {
+    const [sum, setSum] = useState(0);
+    const [comment, setComment] = useState("");
+    const [accumulated, setAccumulated] = useState(913124044.71)
+    const [shake, setShake] = useState(false);
+
+    const handleAddASum = (value) => {
+        setSum((prev) => Math.min(prev + value, 29999));
+    };
+
+    const formatNumber = (number) => {
+        const formattedNumber = new Intl.NumberFormat('uk-UA').format(number);
+        return formattedNumber.replace(',', '.');
+    };
+
+    const handleSumChange = (event) => {
+        let moneyBlock = event.target;
+        let selection = window.getSelection();
+        let range = document.createRange();
+        let cursorPosition = selection.focusOffset;
+        let value = moneyBlock.innerText.replace(/\D/g, '') || '0';
+
+        if (parseInt(value) > 29999) {
+            value = '29999';
+        }
+
+        if (value.length > 1 && value.startsWith('0')) {
+            value = value.slice(1);
+        }
+
+        setSum(parseInt(value));
+
+        requestAnimationFrame(() => {
+            moneyBlock.innerText = value;
+            let newCursorPosition = Math.min(cursorPosition, value.length);
+
+            range.setStart(moneyBlock.childNodes[0], newCursorPosition);
+            range.collapse(true);
+            selection.removeAllRanges();
+            selection.addRange(range);
+        });
+    };
+
+    const handlePayment = () => {
+        if (sum === 0) {
+            setShake(true);
+            setTimeout(() => setShake(false), 500);
+        } else {
+            console.log(`Сума поповнення: ${sum}${comment === "" ? "" : ", " + `ім'я або коментар: ${comment}`}`);
+        }
+
+        setSum(0);
+        setComment("");
+        setAccumulated(accumulated + sum);
+    };
+
+    const textInputColor = sum > 9 ? 'color-black' : 'color-default';
+    const subtitleText = sum > 9 ? " " : "Сума повинна бути від 10 ₴ до 29 999 ₴";
 
     return (
         <div className="container">
@@ -44,7 +101,7 @@ function App() {
 
                                     <div className="stats-data-text-container">
                                         <div className="stats-data-label">Накопичено</div>
-                                        <div className="stats-data-value">910 454 693.20 ₴</div>
+                                        <div className="stats-data-value">{formatNumber(accumulated)} ₴</div>
                                     </div>
                                 </div>
 
@@ -53,7 +110,7 @@ function App() {
 
                                     <div className="stats-data-text-container">
                                         <div className="stats-data-label">Знято</div>
-                                        <div className="stats-data-value">910 326 453.31 ₴</div>
+                                        <div className="stats-data-value">{formatNumber(910326453.31)} ₴</div>
                                     </div>
                                 </div>
                             </div>
@@ -68,50 +125,48 @@ function App() {
                             <img className="money-emoji" src="https://send.monobank.ua/img/money.png" alt=""/>
                         </div>
 
-                        <div className="money-input-container">
-                            <div className="money-input-block incorrect">
-                                <div className="money-input-contenteditable" contentEditable="true" inputMode="decimal"
-                                     spellCheck="false">0
-                                </div>
-                                <div className="money-input-trailing">₴</div>
-                            </div>
+                        <div className={`money-input-container ${textInputColor} ${shake ? 'shake' : ''}`}>
+                            <div
+                                className="money-input-block"
+                                contentEditable
+                                suppressContentEditableWarning
+                                onInput={handleSumChange}
+                                dangerouslySetInnerHTML={{__html: `${sum}`}}
+                            />
+                            <div className="money-input-trailing">&nbsp;₴</div>
                         </div>
 
-                        <div className="money-input-subtitle">
-                            Сума повинна бути від 10&nbsp;₴ до 29&nbsp;999&nbsp;₴
+
+                        <div className={`money-input-subtitle ${shake ? 'shake' : ''}`}>
+                            {subtitleText}
                         </div>
 
                         <div className="choice-row">
-                            <div tabIndex="0" className="chip-button">
-                                <div className="main-label">+100&nbsp;₴</div>
-                            </div>
-
-                            <div tabIndex="0" className="chip-button">
-                                <div className="main-label">+500&nbsp;₴</div>
-                            </div>
-
-                            <div tabIndex="0" className="chip-button">
-                                <div className="main-label">+1&nbsp;000&nbsp;₴</div>
-                            </div>
+                            {[100, 500, 1000].map((val) => (
+                                <div key={val} className="chip-button" onClick={() => handleAddASum(val)}>
+                                +{val}₴
+                                </div>
+                            ))}
                         </div>
                     </div>
 
                     <div className="payment-comment">
-                        <input id="comment" className="inputF" maxLength="160" autoComplete="off" placeholder=" "/>
-                        <label htmlFor="comment">Ім'я або коментар (необов'язково)</label>
+                        <input className="inputF" maxLength="160" autoComplete="off" placeholder=" " value={comment}
+                            onChange={(e) => setComment(e.target.value)}/>
+                        <label>Ім'я або коментар (необов'язково)</label>
                     </div>
 
                     <div className="payment-buttons">
-                        <div className="mono-pay shown" aria-label="Mono Pay">
+                        <div className="mono-pay shown" aria-label="Mono Pay" onClick={() => handlePayment(sum)}>
                             <img src="https://send.monobank.ua/img/mono_pay.svg" alt="Mono Pay" className="logo"/>
                         </div>
 
-                        <div className="google-pay shown" aria-label="Google Pay">
+                        <div className="google-pay shown" aria-label="Google Pay" onClick={() => handlePayment(sum)}>
                             <FcGoogle className="FAIcons"/>
                             <p>Pay</p>
                         </div>
 
-                        <div className="apple-pay shown" aria-label="Apple Pay">
+                        <div className="apple-pay shown" aria-label="Apple Pay" onClick={() => handlePayment(sum)}>
                             <FaApple className="FAIcons" color="#fff"/>
                             <p>Pay</p>
                         </div>
