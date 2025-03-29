@@ -403,13 +403,17 @@ img {
     align-self: end;
     padding: 0 16px;
     height: 40px;
-    color: #fff;
     margin-top: 8px;
     font-weight: 600;
     font-size: 14px;
     line-height: 24px;
     user-select: none;
     cursor: pointer;
+}
+
+.widget-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.5s ease;
 }
 
 .widget-button + .widget-button {
@@ -428,6 +432,11 @@ img {
 
 .widget-button-icon-text {
     margin-left: 8px;
+}
+
+.widget-button-link {
+    color: #fff;
+    text-decoration: none;
 }
 
 

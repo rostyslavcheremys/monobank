@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 
 import './App.css'
 import {FaApple} from 'react-icons/fa';
@@ -7,8 +7,12 @@ import {FcGoogle} from 'react-icons/fc';
 function App() {
     const [sum, setSum] = useState(0);
     const [comment, setComment] = useState("");
-    const [accumulated, setAccumulated] = useState(913124044.71)
     const [shake, setShake] = useState(false);
+
+    const [accumulated, setAccumulated] = useState(() => {
+        const storedAccumulated = localStorage.getItem('accumulated');
+        return storedAccumulated ? Number(storedAccumulated) : 913124044.71;
+    });
 
     const handleAddASum = (value) => {
         setSum((prev) => Math.min(prev + value, 29999));
@@ -27,12 +31,13 @@ function App() {
         let value = moneyBlock.innerText.replace(/\D/g, '') || '0';
 
         if (parseInt(value) > 29999) {
-            value = '29 999';
+            value = '29999';
         }
 
         if (value.length > 1 && value.startsWith('0')) {
             value = value.slice(1);
         }
+
         value = value.replace(/^0+/, '');
 
         if (value === "" || parseInt(value) === 0) {
@@ -69,6 +74,25 @@ function App() {
 
     const textInputColor = sum > 9 ? 'color-black' : 'color-default';
     const subtitleText = sum > 9 ? " " : "Сума повинна бути від 10 ₴ до 29 999 ₴";
+
+    useEffect(() => {
+        const storedAccumulated = localStorage.getItem('accumulated');
+        if (storedAccumulated) {
+            const accumulatedValue = Number(storedAccumulated);
+            if (!isNaN(accumulatedValue)) {
+                setAccumulated(accumulatedValue);
+                console.log("Завантажена збережена сума: ", accumulatedValue);
+            }
+        }
+    }, []);
+
+    useEffect(() => {
+        if (!isNaN(accumulated)) {
+            localStorage.setItem('accumulated', accumulated.toString());
+            console.log("Збережено значення в localStorage: ", accumulated);
+        }
+    }, [accumulated]);
+
 
     return (
         <div className="container">
@@ -138,7 +162,7 @@ function App() {
                                 contentEditable
                                 suppressContentEditableWarning
                                 onInput={handleSumChange}
-                                dangerouslySetInnerHTML={{__html: `${formatNumber(sum)}`}}
+                                dangerouslySetInnerHTML={{__html: `${sum}`}}
                             />
                             <div className="money-input-trailing">&nbsp;₴</div>
                         </div>
@@ -151,7 +175,7 @@ function App() {
                         <div className="choice-row">
                             {[100, 500, 1000].map((value) => (
                                 <div key={value} className="chip-button" onClick={() => handleAddASum(value)}>
-                                +{formatNumber(value)} ₴
+                                +{value} ₴
                                 </div>
                             ))}
                         </div>
@@ -187,18 +211,24 @@ function App() {
                 </div>
 
                 <div className="footer-buttons">
-                    <div className="widget-button" tabIndex="0">
-                        <div className="widget-button-icon">
-                            <img src="https://send.monobank.ua/img/cup.svg" alt=""/>
-                            <div className="widget-button-icon-text">Провести розіграш</div>
-                        </div>
+                    <div className="widget-button">
+                        <a href="https://send.monobank.ua/owner.html?sendId=2AwsVyDJ6Q" className="widget-button-link"
+                           target="_blank" rel="noopener noreferrer">
+                            <div className="widget-button-icon">
+                                <img src="https://send.monobank.ua/img/cup.svg" alt=""/>
+                                <div className="widget-button-icon-text">Провести розіграш</div>
+                            </div>
+                        </a>
                     </div>
 
-                    <div className="widget-button" tabIndex="0">
-                        <div className="widget-button-icon">
-                            <img src="https://send.monobank.ua/img/gamepad.svg" alt=""/>
-                            <div className="widget-button-icon-text">Віджет для стрімів</div>
-                        </div>
+                    <div className="widget-button">
+                        <a href="https://send.monobank.ua/widget/builder.html?longJarId=3S5mxcpDkBY9VwLRxFJVerUSBv6756VB&sendId=2AwsVyDJ6Q"
+                           className="widget-button-link" target="_blank" rel="noopener noreferrer">
+                            <div className="widget-button-icon">
+                                <img src="https://send.monobank.ua/img/gamepad.svg" alt=""/>
+                                <div className="widget-button-icon-text">Віджет для стрімів</div>
+                            </div>
+                        </a>
                     </div>
                 </div>
             </footer>
