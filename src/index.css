@@ -52,7 +52,7 @@ img {
 
 .avatar-container {
     display: flex;
-    margin: 95px auto 20px auto;
+    margin: 120px auto 20px auto;
     justify-content: center;
 }
 
@@ -441,7 +441,7 @@ img {
 
 
 
-@keyframes shake {
+@keyframes shakeEffect {
     0% {
         transform: translateX(0);
     }
@@ -459,8 +459,8 @@ img {
     }
 }
 
-.shake {
-    animation: shake 0.5s ease-in-out;
+.shakeEffect {
+    animation: shakeEffect 0.5s ease-in-out;
 }
 
 .color-black {
