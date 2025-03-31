@@ -2,6 +2,8 @@ import React from 'react';
 
 import './CardInfo.css';
 
+import StatsData from './StatsData/StatsData.jsx';
+
 const CardInfo = ({accumulated, formatNumber}) => (
     <div className="card-info">
         <div className="iban-container">
@@ -11,23 +13,17 @@ const CardInfo = ({accumulated, formatNumber}) => (
 
         <div className="card-item">
             <div className="stats-items">
-                <div className="stats-data">
-                    <img className="icon" src="https://send.monobank.ua/img/collected.svg" alt="" />
+                <StatsData
+                    src="https://send.monobank.ua/img/collected.svg"
+                    text="Накопичено"
+                    data={formatNumber(accumulated)}
+                />
 
-                    <div className="text-container">
-                        <div className="data-label">Накопичено</div>
-                        <div className="data-value">{formatNumber(accumulated)} ₴</div>
-                    </div>
-                </div>
-
-                <div className="stats-data">
-                    <img className="icon" src="https://send.monobank.ua/img/withdrawn.svg" alt="" />
-
-                    <div className="text-container">
-                        <div className="data-label">Знято</div>
-                        <div className="data-value">{formatNumber(910326453.31)} ₴</div>
-                    </div>
-                </div>
+                <StatsData
+                    src="https://send.monobank.ua/img/withdrawn.svg"
+                    text="Знято"
+                    data={formatNumber(910326453.31)}
+                />
             </div>
         </div>
     </div>

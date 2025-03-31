@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 
 import './PaymentForm.css';
 
-import ChoiceRow from '../ChoiceRow/ChoiceRow.jsx';
-import MoneyInput from '../MoneyInput/MoneyInput.jsx';
-import CommentInput from '../CommentInput/CommentInput.jsx';
-import PaymentButton from '../PaymentButton/PaymentButton.jsx';
+import ChoiceRow from './ChoiceRow/ChoiceRow.jsx';
+import MoneyInput from './MoneyInput/MoneyInput.jsx';
+import CommentInput from './CommentInput/CommentInput.jsx';
+import PaymentButton from './PaymentButton/PaymentButton.jsx';
 
 import { useAddSum } from '../../hooks/useAddSum.jsx';
 import { usePayment } from '../../hooks/usePayment.jsx';
