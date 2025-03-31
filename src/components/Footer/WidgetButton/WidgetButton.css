@@ -1,0 +1,48 @@
+.widget-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    transition: background 0.2s ease-in-out;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    position: relative;
+    align-self: end;
+    padding: 0 16px;
+    height: 40px;
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 24px;
+    user-select: none;
+    cursor: pointer;
+}
+
+.widget-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.5s ease;
+}
+
+.widget-button + .widget-button {
+    margin-left: 16px;
+}
+
+.button-icon {
+    display: flex;
+    align-items: center;
+}
+
+.button-icon img {
+    width: 16px;
+    height: 16px;
+}
+
+.button-text {
+    margin-left: 8px;
+}
+
+.button-link {
+    color: #fff;
+    text-decoration: none;
+}
