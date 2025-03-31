@@ -2,17 +2,18 @@ import React, { useState } from 'react';
 
 import './PaymentForm.css';
 
-import MoneyInput from '../MoneyInput/MoneyInput.jsx';
 import ChoiceRow from '../ChoiceRow/ChoiceRow.jsx';
+import MoneyInput from '../MoneyInput/MoneyInput.jsx';
 import CommentInput from '../CommentInput/CommentInput.jsx';
 import PaymentButton from '../PaymentButton/PaymentButton.jsx';
 
-import { useSumInput } from "../../hooks/useSumInput.jsx";
-import { useAddSum } from "../../hooks/useAddSum.jsx";
-import { usePayment } from "../../hooks/usePayment.jsx";
-import { useShakeEffect } from "../../hooks/useShakeEffect.jsx";
-import { getFormattedNumber } from "../../utils/getFormattedNumber.jsx";
-import { getShakeEffect } from "../../utils/getShakeEffect.jsx";
+import { useAddSum } from '../../hooks/useAddSum.jsx';
+import { usePayment } from '../../hooks/usePayment.jsx';
+import { useSumInput } from '../../hooks/useSumInput.jsx';
+import { useShakeEffect } from '../../hooks/useShakeEffect.jsx';
+
+import { getShakeEffect } from '../../utils/getShakeEffect.jsx';
+import { getFormattedNumber } from '../../utils/getFormattedNumber.jsx';
 
 const PaymentForm = ({ accumulated, setAccumulated }) => {
     const [comment, setComment] = useState("");
@@ -20,7 +21,8 @@ const PaymentForm = ({ accumulated, setAccumulated }) => {
     const [shakeEffect, triggerShake] = useShakeEffect(false);
 
     const handleAddASum = useAddSum(sum, setSum);
-    const { handlePayment } = usePayment(sum, setSum, accumulated, setAccumulated, comment, setComment, triggerShake, getFormattedNumber);
+    const { handlePayment } =
+        usePayment(sum, setSum, accumulated, setAccumulated, comment, setComment, triggerShake, getFormattedNumber);
 
     return (
         <div>

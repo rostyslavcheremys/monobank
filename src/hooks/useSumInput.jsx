@@ -1,4 +1,4 @@
-import {useState} from "react";
+import { useState } from 'react';
 
 export const useSumInput = (initialValue) => {
     const [sum, setSum] = useState(initialValue);
@@ -26,6 +26,7 @@ export const useSumInput = (initialValue) => {
 
         requestAnimationFrame(() => {
             moneyBlock.innerText = value;
+
             let newCursorPosition = Math.min(cursorPosition, value.length);
 
             range.setStart(moneyBlock.childNodes[0], newCursorPosition);

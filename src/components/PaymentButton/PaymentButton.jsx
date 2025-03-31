@@ -2,8 +2,8 @@ import React from 'react';
 
 import './PaymentButton.css';
 
-import {FcGoogle} from 'react-icons/fc';
-import {FaApple} from 'react-icons/fa';
+import { FcGoogle } from 'react-icons/fc';
+import { FaApple } from 'react-icons/fa';
 
 const PaymentButton = ({handlePayment}) => (
     <div className="payment-buttons">

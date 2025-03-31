@@ -7,8 +7,8 @@ import CardInfo from './components/CardInfo/CardInfo.jsx';
 import Footer from './components/Footer/Footer.jsx';
 import PaymentForm from './components/PaymentForm/PaymentForm.jsx';
 
-import {useLocalStorage} from './hooks/useLocalStorage.jsx';
-import {getFormattedNumber} from './utils/getFormattedNumber.jsx';
+import { useLocalStorage } from './hooks/useLocalStorage.jsx';
+import { getFormattedNumber } from './utils/getFormattedNumber.jsx';
 
 function App() {
     const [accumulated, setAccumulated] = useLocalStorage('accumulated', 913124044.71, getFormattedNumber);

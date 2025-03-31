@@ -12,7 +12,7 @@ const Header = () => (
 
         <div className="span-item">
             <span>
-                <img className="verified-checkmark" src="https://send.monobank.ua/img/verification.svg" title="Підтверджений волонтер" alt="" />
+                <img className="verified-checkmark" src="https://send.monobank.ua/img/verification.svg" alt="" />
                 Благодійний фонд
             </span>
         </div>

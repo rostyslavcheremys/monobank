@@ -2,6 +2,8 @@ import React from  'react';
 
 import './Footer.css';
 
+import WidgetButton from './WidgetButton/WidgetButton.jsx';
+
 const Footer = () => (
     <footer className="footer-container">
         <div className="footer-copyright">
@@ -9,27 +11,17 @@ const Footer = () => (
         </div>
 
         <div className="footer-buttons">
-            <div className="widget-button">
-                <a href="https://send.monobank.ua/owner.html?sendId=2AwsVyDJ6Q"
-                   className="widget-button-link" target="_blank" rel="noopener noreferrer">
+            <WidgetButton
+                href="https://send.monobank.ua/owner.html?sendId=2AwsVyDJ6Q"
+                src="https://send.monobank.ua/img/cup.svg"
+                text="Провести розіграш"
+            />
 
-                    <div className="widget-button-icon">
-                        <img src="https://send.monobank.ua/img/cup.svg" alt="" />
-                        <div className="widget-button-text">Провести розіграш</div>
-                    </div>
-                </a>
-            </div>
-
-            <div className="widget-button">
-                <a href="https://send.monobank.ua/widget/builder.html?longJarId=3S5mxcpDkBY9VwLRxFJVerUSBv6756VB&sendId=2AwsVyDJ6Q"
-                   className="widget-button-link" target="_blank" rel="noopener noreferrer">
-
-                    <div className="widget-button-icon">
-                        <img src="https://send.monobank.ua/img/gamepad.svg" alt="" />
-                        <div className="widget-button-text">Віджет для стрімів</div>
-                    </div>
-                </a>
-            </div>
+            <WidgetButton
+                href="https://send.monobank.ua/widget/builder.html?longJarId=3S5mxcpDkBY9VwLRxFJVerUSBv6756VB&sendId=2AwsVyDJ6Q"
+                src="https://send.monobank.ua/img/gamepad.svg"
+                text="Віджет для стрімів"
+            />
         </div>
     </footer>
 );
