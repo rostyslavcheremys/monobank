@@ -8,6 +8,7 @@ import Footer from "./components/Footer/Footer.jsx";
 import PaymentForm from "./components/PaymentForm/PaymentForm.jsx";
 
 import { useAddSum } from './hooks/useAddSum.jsx';
+import { usePayment } from "./hooks/usePayment.jsx";
 import { useSumInput } from "./hooks/useSumInput.jsx";
 import { useShakeEffect } from './hooks/useShakeEffect.jsx';
 import { useLocalStorage } from "./hooks/useLocalStorage.jsx";
@@ -15,26 +16,14 @@ import { useLocalStorage } from "./hooks/useLocalStorage.jsx";
 import { getShakeEffect } from "./utils/getShakeEffect.jsx";
 import { getFormattedNumber } from "./utils/getFormattedNumber.jsx";
 
-
 function App() {
     const [comment, setComment] = useState("");
     const [sum, setSum, handleSumChange] = useSumInput(0);
     const [shakeEffect, triggerShake] = useShakeEffect(false);
-    const [accumulated, setAccumulated] = useLocalStorage('accumulated', 913124044.71);
+    const [accumulated, setAccumulated] = useLocalStorage('accumulated', 913124044.71, getFormattedNumber);
 
     const handleAddASum = useAddSum(sum, setSum);
-
-    const handlePayment = () => {
-        if (sum === 0) {
-            triggerShake();
-        } else {
-            console.log(`Сума поповнення: ${sum}${comment === "" ? "" : ", " + `ім'я або коментар: ${comment}`}`);
-            setAccumulated(accumulated + sum);
-        }
-
-        setSum(0);
-        setComment("");
-    };
+    const { handlePayment } = usePayment(sum, setSum, accumulated, setAccumulated, comment, setComment, triggerShake, getFormattedNumber)
 
     return (
         <div className="container">

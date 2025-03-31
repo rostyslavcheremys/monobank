@@ -10,13 +10,9 @@ export const useSumInput = (initialValue) => {
         let cursorPosition = selection.focusOffset;
         let value = moneyBlock.innerText.replace(/\D/g, '') || '0';
 
-        if (parseInt(value) > 29999) {
-            value = '29999';
-        }
+        if (parseInt(value) > 29999) value = '29999';
 
-        if (value.length > 1 && value.startsWith('0')) {
-            value = value.slice(1);
-        }
+        if (value.length > 1 && value.startsWith('0')) value = value.slice(1);
 
         value = value.replace(/^0+/, '');
 
