@@ -11,7 +11,7 @@ export const useLocalStorage = (key, initialValue, formatNumber) => {
             localStorage.setItem(key, value.toString());
             console.log(`Збережено в localStorage: ${formatNumber(value)}`);
         }
-    }, [value, key]);
+    }, [value, key, formatNumber]);
 
     return [value, setValue];
 };

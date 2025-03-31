@@ -1,0 +1,15 @@
+.gradient-container {
+    position: relative;
+    padding: 24px;
+    box-sizing: border-box;
+    width: 394px;
+    background: #ffffff;
+    border-radius: 24px;
+    margin-bottom: 32px;
+    background: linear-gradient(white, white) padding-box,
+    linear-gradient(92.12deg, #57b5f9 0%, #da11ba 100%) border-box;
+    border: 3px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

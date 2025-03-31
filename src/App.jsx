@@ -2,19 +2,19 @@ import React, { useState } from 'react';
 
 import './App.css'
 
-import Header from "./components/Header/Header.jsx";
-import CardInfo from "./components/CardInfo/CardInfo.jsx";
-import Footer from "./components/Footer/Footer.jsx";
-import PaymentForm from "./components/PaymentForm/PaymentForm.jsx";
+import Header from './components/Header/Header.jsx';
+import CardInfo from './components/CardInfo/CardInfo.jsx';
+import Footer from './components/Footer/Footer.jsx';
+import PaymentForm from './components/PaymentForm/PaymentForm.jsx';
 
 import { useAddSum } from './hooks/useAddSum.jsx';
-import { usePayment } from "./hooks/usePayment.jsx";
-import { useSumInput } from "./hooks/useSumInput.jsx";
+import { usePayment } from './hooks/usePayment.jsx';
+import { useSumInput } from './hooks/useSumInput.jsx';
 import { useShakeEffect } from './hooks/useShakeEffect.jsx';
-import { useLocalStorage } from "./hooks/useLocalStorage.jsx";
+import { useLocalStorage } from './hooks/useLocalStorage.jsx';
 
-import { getShakeEffect } from "./utils/getShakeEffect.jsx";
-import { getFormattedNumber } from "./utils/getFormattedNumber.jsx";
+import { getShakeEffect } from './utils/getShakeEffect.jsx';
+import { getFormattedNumber } from './utils/getFormattedNumber.jsx';
 
 function App() {
     const [comment, setComment] = useState("");

@@ -1,7 +1,9 @@
-import React from "react";
+import React from 'react';
 
-import {FcGoogle} from "react-icons/fc";
-import {FaApple} from "react-icons/fa";
+import './PaymentButton.css';
+
+import {FcGoogle} from 'react-icons/fc';
+import {FaApple} from 'react-icons/fa';
 
 const PaymentButton = ({handlePayment}) => (
     <div className="payment-buttons">
@@ -11,12 +13,12 @@ const PaymentButton = ({handlePayment}) => (
 
         <div className="google-pay shown" aria-label="Google Pay" onClick={handlePayment}>
             <FcGoogle className="FAIcons"/>
-            <p>Pay</p>
+            Pay
         </div>
 
         <div className="apple-pay shown" aria-label="Apple Pay" onClick={handlePayment}>
             <FaApple className="FAIcons" color="#fff"/>
-            <p>Pay</p>
+            Pay
         </div>
     </div>
 );

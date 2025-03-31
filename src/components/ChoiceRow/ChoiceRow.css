@@ -1,0 +1,41 @@
+.choice-row {
+    display: flex;
+    max-width: 346px;
+    margin: 0 auto auto auto;
+    width: 100%;
+}
+
+.choice-row .chip-button:first-child {
+    margin-left: 0;
+}
+
+.choice-row .chip-button:last-child {
+    margin-right: 0;
+}
+
+.choice-row .chip-button {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 16px;
+    padding: 0 3px;
+    text-align: center;
+    margin: 0 8px;
+    cursor: pointer;
+    user-select: none;
+    min-height: 40px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.choice-row .chip-button .main-label {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.chip-button:hover {
+    background: #e6e6e6;
+}

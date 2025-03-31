@@ -1,9 +1,11 @@
-import React from "react";
+import React from 'react';
+
+import './CommentInput.css';
 
 const CommentInput = ({ comment, setComment }) => (
     <div className="payment-comment">
         <input
-            className="inputF"
+            className="input-comment"
             maxLength="160"
             autoComplete="off"
             placeholder=" "

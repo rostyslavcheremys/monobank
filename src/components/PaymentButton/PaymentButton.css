@@ -1,0 +1,32 @@
+.payment-buttons {
+    color: #fff;
+    font-size: 20px;
+    margin: 0;
+    text-align: center;
+}
+
+.payment-buttons .mono-pay,
+.payment-buttons .google-pay,
+.payment-buttons .apple-pay {
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 0 auto 16px auto;
+    width: 340px;
+    height: 48px;
+    border-radius: 8px;
+    background: #000;
+    overflow: hidden;
+}
+
+.payment-buttons .mono-pay .logo {
+    height: 26px;
+    margin: auto;
+}
+
+.payment-buttons .FAIcons {
+    font-size: 26px;
+    text-align: center;
+}

@@ -1,0 +1,46 @@
+.monobank-logo {
+    display: block;
+    margin: 42px auto 24px auto;
+}
+
+.avatar-container {
+    display: flex;
+    margin: 120px auto 20px auto;
+    justify-content: center;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+}
+
+.span-item {
+    margin: 0 auto;
+    text-align: center;
+    font-size: 14px;
+    color: #000000;
+    font-weight: 500;
+}
+
+.span-item .verified-checkmark {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: top;
+    margin-top: 1px;
+}
+
+.name-item {
+    width: 100%;
+    margin: 4px 0;
+    font-weight: bold;
+    color: #1b1c21;
+    text-align: center;
+}
+
+.name-item h1 {
+    display: inline-block;
+    font-size: 22px;
+    font-weight: 900;
+    width: 70%;
+}

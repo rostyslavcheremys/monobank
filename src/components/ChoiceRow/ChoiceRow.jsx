@@ -1,4 +1,6 @@
-import React from "react";
+import React from 'react';
+
+import './ChoiceRow.css';
 
 const ChoiceRow = ({handleAddASum, formatNumber}) => (
     <div className="choice-row">
