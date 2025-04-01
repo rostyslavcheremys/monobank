@@ -31,3 +31,28 @@
     line-height: 24px;
     color: #000;
 }
+
+@media (max-width: 1000px) {
+    .stats-data {
+        margin: 12px 0;
+        padding: 0 10px;
+    }
+
+    .stats-data img {
+        margin-right: 10px;
+    }
+
+    .stats-data:first-child {
+        padding-right: 10px;
+    }
+
+    .data-label {
+        font-size: 12px;
+        margin-bottom: -4px;
+    }
+
+    .data-value {
+        font-size: 14px;
+        font-weight: 500;
+    }
+}

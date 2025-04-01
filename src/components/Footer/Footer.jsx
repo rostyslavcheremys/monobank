@@ -6,6 +6,10 @@ import WidgetButton from './WidgetButton/WidgetButton.jsx';
 
 const Footer = () => (
     <footer className="footer-container">
+        <div className="mobile-logo">
+            <img src="https://send.monobank.ua/img/logo_short.svg" alt="monobank"/>
+        </div>
+
         <div className="footer-copyright">
             АТ «УНІВЕРСАЛ БАНК» Ліцензія НБУ №92 від<br/>20.01.1994, у держреєстрі банків №226
         </div>

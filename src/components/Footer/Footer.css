@@ -15,6 +15,31 @@
     opacity: .8;
 }
 
+.mobile-logo {
+    display: none;
+}
+
 .footer-buttons {
     display: flex;
+}
+
+@media (max-width: 1000px) {
+    .footer-container {
+        width: 100%;
+        color: #000;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .mobile-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 24px 0 12px 0;
+    }
+
+    .mobile-logo img {
+        height: 12px;
+    }
 }

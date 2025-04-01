@@ -15,7 +15,7 @@ const PaymentForm = ({ accumulated, setAccumulated }) => {
         usePayment(accumulated, setAccumulated, getFormattedNumber);
 
     return (
-        <div>
+        <div className="form-container">
             <div className="gradient-container">
                 <MoneyInput sum={sum} handleSumChange={handleSumChange} shakeEffect={getShakeEffect(shakeEffect)} />
                 <ChoiceRow handleAddASum={handleAddASum} formatNumber={getFormattedNumber} />

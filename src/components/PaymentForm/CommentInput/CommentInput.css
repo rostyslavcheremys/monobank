@@ -18,7 +18,7 @@
     border: solid 2px #000;
 }
 
-.payment-comment input.input-comment {
+.input-comment {
     text-transform: none;
     background: none;
     border: none;
@@ -48,8 +48,18 @@
 }
 
 .payment-comment:hover label,
-.payment-comment input.input-comment:focus + label,
-.payment-comment input.input-comment:not(:placeholder-shown) + label {
+.input-comment:focus + label,
+.input-comment:not(:placeholder-shown) + label {
     font-size: 12px;
     top: 12px;
+}
+
+@media (max-width: 1000px) {
+    .payment-comment {
+        width: unset;
+        max-width: 100%;
+        margin-top: 0;
+        margin-left: 24px;
+        margin-right: 24px;
+    }
 }

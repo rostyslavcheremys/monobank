@@ -23,3 +23,12 @@
     justify-content: center;;
     width: 100%;
 }
+
+@media (max-width: 1000px) {
+    .stats-items {
+        width: 340px;
+        height: 56px;
+        margin: 16px auto;
+        background: #f3f4f6;
+    }
+}

@@ -21,7 +21,7 @@
     overflow: hidden;
 }
 
-.payment-buttons .mono-pay .logo {
+. .mono-pay .logo {
     height: 26px;
     margin: auto;
 }
@@ -29,4 +29,16 @@
 .payment-buttons .FAIcons {
     font-size: 26px;
     text-align: center;
+}
+
+@media (max-width: 1000px) {
+    .payment-buttons .mono-pay,
+    .payment-buttons .google-pay,
+    .payment-buttons .apple-pay {
+        width: unset;
+        max-width: 100%;
+        margin-top: 0;
+        margin-left: 24px;
+        margin-right: 24px;
+    }
 }

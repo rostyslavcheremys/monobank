@@ -44,3 +44,17 @@
     font-weight: 900;
     width: 70%;
 }
+
+@media (max-width: 1000px) {
+    .monobank-logo {
+        display:none;
+    }
+
+    .avatar-container {
+        margin: 25px auto 10px auto;
+    }
+
+    .name-item {
+        margin: 19px auto 17px auto;;
+    }
+}

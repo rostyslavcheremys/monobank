@@ -57,3 +57,32 @@
 .shakeEffect {
     animation: shakeEffect 0.5s ease-in-out;
 }
+
+@media (max-width: 1000px) {
+    .container {
+        min-height: 100vh;
+        height: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: start;
+    }
+
+    .card {
+        margin: 0;
+        height: 100%;
+        flex-direction: column;
+        width: 100%;
+        border-radius: 0;
+        background: #ffffff;
+        box-shadow: none;
+    }
+
+    .card-left, .card-right {
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .card-right {
+        padding: 0;
+    }
+}

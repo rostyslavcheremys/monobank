@@ -8,3 +8,9 @@ body {
     color: #1b1c21;
     background: #00bbbd;
 }
+
+@media (max-width: 1000px) {
+    body {
+        background: #fff;
+    }
+}
