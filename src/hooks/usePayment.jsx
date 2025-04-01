@@ -1,15 +1,33 @@
-export const usePayment = (sum, setSum, accumulated, setAccumulated, comment, setComment, triggerShake, formatNumber) => {
+import { useState } from 'react';
+
+import { useAddSum } from './useAddSum.jsx';
+import { useSumInput } from './useSumInput.jsx';
+import { useShakeEffect } from './useShakeEffect.jsx';
+
+export const usePayment = (accumulated, setAccumulated, formatNumber) => {
+    const [comment, setComment] = useState("");
+    const [sum, setSum, handleSumChange] = useSumInput(0);
+    const [shakeEffect, triggerShake] = useShakeEffect(false);
+    const handleAddASum = useAddSum(sum, setSum);
+
     const handlePayment = () => {
         if (sum === 0) {
             triggerShake();
         } else {
-            console.log(`Сума поповнення: ${formatNumber(sum)}${comment === "" ? "" : ", " + `ім'я або коментар: ${comment}`}`);
+            console.log(`Сума поповнення: ${formatNumber(sum)}${comment ? ", ім'я або коментар: " + comment : ""}`);
             setAccumulated(accumulated + sum);
         }
-
         setSum(0);
         setComment("");
     };
 
-    return { handlePayment };
+    return {
+        sum,
+        comment,
+        setComment,
+        shakeEffect,
+        handleSumChange,
+        handleAddASum,
+        handlePayment,
+    };
 };
