@@ -8,17 +8,16 @@ import Footer from './components/Footer/Footer.jsx';
 import PaymentForm from './components/PaymentForm/PaymentForm.jsx';
 
 import { useLocalStorage } from './hooks/useLocalStorage.jsx';
-import { getFormattedNumber } from './utils/getFormattedNumber.jsx';
 
 function App() {
-    const [accumulated, setAccumulated] = useLocalStorage('accumulated', 913124044.71, getFormattedNumber);
+    const [accumulated, setAccumulated] = useLocalStorage('accumulated', 913124044.71);
 
     return (
         <div className="container">
             <div className="card">
                 <div className="card-left">
                     <Header/>
-                    <CardInfo accumulated={accumulated} formatNumber={getFormattedNumber}/>
+                    <CardInfo accumulated={accumulated}/>
                 </div>
 
                 <div className="card-right">

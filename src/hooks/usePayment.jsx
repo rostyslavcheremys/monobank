@@ -3,7 +3,9 @@ import { useState } from 'react';
 import { useSumInput } from './useSumInput.jsx';
 import { useShakeEffect } from './useShakeEffect.jsx';
 
-export const usePayment = (accumulated, setAccumulated, formatNumber) => {
+import { getFormattedNumber } from '/src/utils/getFormattedNumber.jsx';
+
+export const usePayment = (accumulated, setAccumulated) => {
     const [comment, setComment] = useState("");
     const [sum, setSum, handleSumChange] = useSumInput(0);
     const [shakeEffect, triggerShake] = useShakeEffect(false);
@@ -12,7 +14,7 @@ export const usePayment = (accumulated, setAccumulated, formatNumber) => {
         if (sum === 0) {
             triggerShake();
         } else {
-            console.log(`Сума поповнення: ${formatNumber(sum)}${comment ? ", ім'я або коментар: " + comment : ""}`);
+            console.log(`Сума поповнення: ${getFormattedNumber(sum)}${comment ? ", ім'я або коментар: " + comment : ""}`);
             setAccumulated(accumulated + sum);
         }
         setSum(0);

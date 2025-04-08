@@ -2,11 +2,13 @@ import React from 'react';
 
 import './ChoiceRow.css';
 
-const ChoiceRow = ({handleAddASum, formatNumber}) => (
+import { getFormattedNumber } from '/src/utils/getFormattedNumber.jsx';
+
+const ChoiceRow = ({handleAddASum}) => (
     <div className="choice-row">
         {[100, 500, 1000].map((value) => (
             <div className="chip-button" key={value} onClick={() => handleAddASum(value)}>
-                +{formatNumber(value)} ₴
+                +{getFormattedNumber(value)} ₴
             </div>
         ))}
     </div>

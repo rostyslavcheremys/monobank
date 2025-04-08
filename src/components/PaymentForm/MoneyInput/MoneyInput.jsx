@@ -2,7 +2,7 @@ import React from 'react';
 
 import './MoneyInput.css';
 
-const MoneyInput = ({ sum, handleSumChange, shakeEffect }) => {
+const MoneyInput = ({ sum,  handleSumChange, shakeEffect}) => {
     const textInputColor = sum > 9 ? 'color-black' : 'color-default';
 
     return(

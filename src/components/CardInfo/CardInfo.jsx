@@ -4,7 +4,9 @@ import './CardInfo.css';
 
 import StatsData from './StatsData/StatsData.jsx';
 
-const CardInfo = ({accumulated, formatNumber}) => (
+import { getFormattedNumber } from '/src/utils/getFormattedNumber.jsx';
+
+const CardInfo = ({accumulated}) => (
     <div className="card-info">
         <div className="iban-container">
             <span className="iban-label">IBAN </span>
@@ -16,13 +18,13 @@ const CardInfo = ({accumulated, formatNumber}) => (
                 <StatsData
                     src="https://send.monobank.ua/img/collected.svg"
                     text="Накопичено"
-                    data={formatNumber(accumulated)}
+                    data={getFormattedNumber(accumulated)}
                 />
 
                 <StatsData
                     src="https://send.monobank.ua/img/withdrawn.svg"
                     text="Знято"
-                    data={formatNumber(910326453.31)}
+                    data={getFormattedNumber(910326453.31)}
                 />
             </div>
         </div>
