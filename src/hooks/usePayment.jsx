@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-import { useAddSum } from './useAddSum.jsx';
 import { useSumInput } from './useSumInput.jsx';
 import { useShakeEffect } from './useShakeEffect.jsx';
 
@@ -8,7 +7,6 @@ export const usePayment = (accumulated, setAccumulated, formatNumber) => {
     const [comment, setComment] = useState("");
     const [sum, setSum, handleSumChange] = useSumInput(0);
     const [shakeEffect, triggerShake] = useShakeEffect(false);
-    const handleAddASum = useAddSum(sum, setSum);
 
     const handlePayment = () => {
         if (sum === 0) {
@@ -19,6 +17,10 @@ export const usePayment = (accumulated, setAccumulated, formatNumber) => {
         }
         setSum(0);
         setComment("");
+    };
+
+    const handleAddASum = (value) => {
+        setSum((prev) => Math.min(prev + value, 29999));
     };
 
     return {
